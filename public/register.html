@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopEase - Register</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f4ef;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .box {
+      background: white;
+      padding: 35px;
+      width: 370px;
+      border-radius: 14px;
+      box-shadow: 0 5px 25px #0001;
+    }
+    h1 { text-align: center; color: #315e4e; }
+    p { text-align: center; color: #777; }
+    input {
+      width: 100%;
+      padding: 13px;
+      margin: 9px 0;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+    }
+    button {
+      width: 100%;
+      padding: 13px;
+      background: #315e4e;
+      color: white;
+      border: 0;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+    a { color: #315e4e; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>ShopEase</h1>
+    <p>Create your new account</p>
+
+    <form id="registerForm">
+      <input type="text" id="name" placeholder="Full name" required>
+      <input type="email" id="email" placeholder="Email address" required>
+      <input type="password" id="password" placeholder="Password" minlength="8" required>
+      <button type="submit">Create Account</button>
+    </form>
+
+    <p id="message"></p>
+    <p>Already registered? <a href="login.html">Login</a></p>
+    <p><a href="/">Back to Home</a></p>
+  </div>
+
+  <script>
+    document.getElementById("registerForm")
+      .addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const response = await fetch("/api/register", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: document.getElementById("name").value,
+            email: document.getElementById("email").value,
+            password: document.getElementById("password").value
+          })
+        });
+
+        const result = await response.json();
+        document.getElementById("message").textContent = result.message;
+      });
+  </script>
+</body>
+</html>

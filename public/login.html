@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopEase - Login</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f4ef;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .login-box {
+      background: white;
+      padding: 35px;
+      width: 360px;
+      border-radius: 14px;
+      box-shadow: 0 5px 25px #0001;
+    }
+    h1 { text-align: center; color: #315e4e; }
+    p { text-align: center; color: #777; }
+    input {
+      width: 100%;
+      padding: 13px;
+      margin: 10px 0;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+    }
+    button {
+      width: 100%;
+      padding: 13px;
+      background: #315e4e;
+      color: white;
+      border: 0;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+    a { color: #315e4e; }
+    .message { text-align: center; margin-top: 15px; }
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <h1>ShopEase</h1>
+    <p>Welcome back! Please login.</p>
+
+    <form id="loginForm">
+      <input type="email" id="email" placeholder="Email address" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <button type="submit">Login</button>
+    </form>
+
+    <div class="message" id="message"></div>
+    <p>New customer? <a href="register.html">Create account</a></p>
+    <p><a href="/">Back to Home</a></p>
+  </div>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const response = await fetch("/api/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: document.getElementById("email").value,
+          password: document.getElementById("password").value
+        })
+      });
+
+      const result = await response.json();
+      document.getElementById("message").textContent = result.message;
+
+      if (response.ok) {
+        localStorage.setItem("user", JSON.stringify(result.user));
+        setTimeout(() => location.href = "/", 1000);
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase | Online Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+    <a class="logo" href="#">ShopEase<span>.</span></a>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+        <a href="login.html">Login</a>
+        <a href="register.html">Register</a>
+    </nav>
+
+    <button class="cart-button" id="cart-toggle">
+        Cart <span id="cart-count">0</span>
+    </button>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+    <div class="hero-copy">
+        <p class="eyebrow">WELCOME TO SHOPEASE</p>
+
+        <h1>
+            Find your next<br>
+            <span>favourite thing.</span>
+        </h1>
+
+        <p>Everyday essentials and thoughtful finds, all in one place.</p>
+
+        <a class="primary-button" href="#products">Shop now</a>
+    </div>
+
+    <div class="hero-art">
+        <div class="sun"></div>
+        <div class="bag bag-one">S</div>
+        <div class="bag bag-two">✦</div>
+    </div>
+</section>
+
+<section class="products-section" id="products">
+
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">OUR COLLECTION</p>
+            <h2>Popular products</h2>
+        </div>
+
+        <input id="search" type="search"
+               placeholder="Search products...">
+    </div>
+
+    <div class="product-grid" id="product-grid">
+        <p>Loading products...</p>
+    </div>
+
+</section>
+
+<section class="about" id="about">
+    <h2>Shopping made simple.</h2>
+    <p>
+        Browse, add your favourites to the cart,
+        and place a demo order in a few clicks.
+    </p>
+</section>
+
+</main>
+
+<aside class="cart-panel" id="cart-panel">
+
+    <div class="cart-heading">
+        <h2>Your cart</h2>
+        <button id="close-cart">×</button>
+    </div>
+
+    <div id="cart-items" class="cart-items">
+        <p>Your cart is empty.</p>
+    </div>
+
+    <div class="cart-footer">
+
+        <div class="total-line">
+            <span>Total</span>
+            <strong id="cart-total">₹0</strong>
+        </div>
+
+        <input id="customer-name"
+               placeholder="Enter your name">
+
+        <button class="primary-button checkout"
+                id="checkout">
+            Place demo order
+        </button>
+
+        <p class="small-note">
+            Demo project: no real payment is collected.
+        </p>
+
+    </div>
+
+</aside>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<footer>
+    © 2026 ShopEase. Student project demo.
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
